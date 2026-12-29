@@ -2,3 +2,4 @@ node_modules/
 dist/
 .warm-up.db*
 topics/
+/novels/

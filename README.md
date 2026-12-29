@@ -51,3 +51,33 @@ After building, the CLI can also be run directly without npm or Bun:
 ```
 
 By default, folders are created under `topics/`. Use `--root` to choose a different parent directory. Topic and language names are normalized to lowercase kebab-case. The CLI only creates folders; files remain yours to write by hand.
+
+## Novels
+
+Crawl Novelbin chapters into `.warm-up.db` and UI-ready JSON files under `novels/` (gitignored):
+
+```sh
+./dist/src/cli.js novels crawl https://novelbin.xyz/read/overgeared/chapter-1361
+```
+
+Options for `novels crawl`:
+
+- `--out`, `-o` — Output directory for exported JSON and cover art (default: `novels`)
+- `--concurrency`, `-c` — Concurrent chapter fetches (default: `10`)
+- `--delay` — Per-chapter delay in milliseconds (default: `30`)
+- `--from` — Override starting chapter ID from the URL
+- `--to` — Stop at chapter ID (inclusive)
+- `--limit` — Maximum number of chapters to process
+- `--force` — Re-download chapters even if already saved
+
+Inspect stored novels and chapters:
+
+```sh
+./dist/src/cli.js novels list
+./dist/src/cli.js novels chapters overgeared --limit 20
+./dist/src/cli.js novels show overgeared 1361
+./dist/src/cli.js novels show overgeared 1361 --full
+```
+
+Storage separates lightweight metadata/TOC from chapter bodies in SQLite (`novels`, `chapters`, and `chapter_contents`) and mirrors UI-ready static files under `novels/<slug>/` (`novel.json`, `index.json`, `cover.jpg`, and `chapters/<id>.json`).
+
